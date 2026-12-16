@@ -1,6 +1,3 @@
-from lexer import tokenize
-
-
 def parse(tokens):
     if not tokens:
         raise SyntaxError("Unexpected end of input")
@@ -26,7 +23,3 @@ def atom(token):
             return float(token)
         except ValueError:
             return token
-
-
-if __name__ == "__main__":
-    print(parse(tokenize("(+ 1 (* 2 3))")))
